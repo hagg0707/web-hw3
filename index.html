@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>내 영화 보드</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+    <a class="logo" href="index.html">내 영화 보드</a>
+
+    <nav>
+        <a href="#mine">내 영화</a>
+        <a href="#board">영화 목록</a>
+        <a href="#boxoffice">박스오피스</a>
+        <a href="#footer">사이트 정보</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <p class="eyebrow">MY MOVIE COLLECTION</p>
+        <h1>내 영화 보드</h1>
+        <p>내가 좋아하는 영화들을 한곳에서 확인하고 검색하거나 정렬할 수 있는 영화 보드입니다.</p>
+        <a class="hero-link" href="#mine">영화 보러 가기 ↓</a>
+    </div>
+</section>
+
+<main>
+
+    <section id="mine" class="movie-section">
+
+        <div class="section-heading">
+            <div>
+                <h2>다시 보고 싶은 영화</h2>
+                <p>영화를 검색하고 정렬하거나 즐겨찾기에 추가할 수 있습니다.</p>
+            </div>
+        </div>
+
+        <div class="toolbar">
+            <div class="toolbar-top">
+                <p id="count">0편</p>
+                <p id="likeCount">즐겨찾기 0편</p>
+            </div>
+
+            <div class="search-box">
+                <label for="q">영화 검색</label>
+                <input type="search" id="q" placeholder="영화 제목을 입력하세요">
+            </div>
+
+            <div class="filter-box">
+                <span class="filter-title">영화 종류</span>
+
+                <label>
+                    <input type="radio" name="typeFilter" value="all" checked>
+                    전체
+                </label>
+
+                <label>
+                    <input type="radio" name="typeFilter" value="mine">
+                    내 영화
+                </label>
+
+                <label>
+                    <input type="radio" name="typeFilter" value="boxoffice">
+                    박스오피스
+                </label>
+            </div>
+
+            <div class="sort-box">
+                <label for="sort">정렬</label>
+
+                <select id="sort">
+                    <option value="rating">평점순</option>
+                    <option value="year">최신 개봉순</option>
+                    <option value="title">제목순</option>
+                </select>
+            </div>
+        </div>
+
+        <section class="board" id="board"></section>
+
+        <p id="emptyMessage" class="empty-message is-hidden">
+            조건에 맞는 영화가 없습니다.
+        </p>
+
+    </section>
+
+    <section id="boxoffice" class="movie-section">
+
+        <div class="section-heading">
+            <div>
+                <h2>일별 박스오피스 TOP 5</h2>
+                <p class="basis">KOBIS 기준일 2026-10-26</p>
+            </div>
+        </div>
+
+        <section class="board" id="boxoffice-board"></section>
+
+    </section>
+
+    <section class="movie-section">
+        <div class="section-heading">
+            <h2>영화 데이터 실험 결과</h2>
+            <p>자바스크립트 함수로 계산한 영화 정보입니다.</p>
+        </div>
+
+        <pre id="out"></pre>
+    </section>
+
+</main>
+
+<dialog id="detail">
+    <div class="detail-container">
+        <div id="detailBody"></div>
+        <button type="button" id="closeDetail">닫기</button>
+    </div>
+</dialog>
+
+<footer id="footer">
+    <p>이 사이트는 TMDB에서 제공하는 영화 정보를 활용하며 TMDB의 보증이나 인증을 받지 않았습니다.</p>
+    <p>This product uses TMDB data but is not endorsed or certified by TMDB.</p>
+    <p>포스터와 영화 정보: TMDB (https://www.themoviedb.org)</p>
+    <p>박스오피스 데이터: 영화진흥위원회 영화관입장권통합전산망(KOBIS), 기준일 2026-10-26</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="tmdb.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
